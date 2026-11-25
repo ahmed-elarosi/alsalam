@@ -52,8 +52,9 @@ $home = alsalam_home_url();
 		<div class="footer-col">
 			<h3 class="footer-heading"><?php echo esc_html( alsalam_t( 'footer_donate' ) ); ?></h3>
 			<p><?php echo esc_html( $c['org_name'] ); ?></p>
-			<p>IBAN <span dir="ltr"><?php echo esc_html( $c['iban'] ); ?></span></p>
-			<p>BIC <span dir="ltr"><?php echo esc_html( $c['bic'] ); ?></span></p>
+			<a class="btn-paypal" href="<?php echo esc_url( $c['paypal_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+				<?php echo esc_html( alsalam_t( 'donate_paypal' ) ); ?>
+			</a>
 			<p class="mt"><?php echo esc_html( alsalam_t( 'footer_donate_text' ) ); ?></p>
 		</div>
 

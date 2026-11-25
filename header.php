@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $home  = alsalam_home_url();
 $langs = alsalam_languages();
 $cur   = alsalam_lang();
+$cur_l = $langs[ $cur ];
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -27,8 +28,16 @@ $cur   = alsalam_lang();
 		<span class="site-title"><?php echo esc_html( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Al Salam Verein' ); ?></span>
 	</a>
 
-	<nav class="main-nav" aria-label="Main">
-		<ul>
+	<button type="button" class="nav-toggle" id="navToggle"
+		aria-controls="mainNav" aria-expanded="false"
+		aria-label="<?php echo esc_attr( alsalam_t( 'menu_aria' ) ); ?>">
+		<span class="nav-toggle__bar" aria-hidden="true"></span>
+		<span class="nav-toggle__bar" aria-hidden="true"></span>
+		<span class="nav-toggle__bar" aria-hidden="true"></span>
+	</button>
+
+	<nav class="main-nav" id="mainNav" aria-label="Main">
+		<ul class="nav-links">
 			<li><a href="<?php echo esc_url( $home . '#about' ); ?>"><?php echo esc_html( alsalam_t( 'nav_about' ) ); ?></a></li>
 			<li>
 				<button type="button" class="nav-link-btn" data-open-prayer aria-haspopup="dialog" aria-controls="prayerModal">
@@ -39,19 +48,29 @@ $cur   = alsalam_lang();
 			<li><a class="nav-donate" href="<?php echo esc_url( $home . '#donate' ); ?>"><?php echo esc_html( alsalam_t( 'nav_donate' ) ); ?></a></li>
 		</ul>
 
-		<ul class="lang-switch" aria-label="<?php echo esc_attr( alsalam_t( 'lang_aria' ) ); ?>">
-			<?php foreach ( $langs as $code => $l ) : ?>
-				<li>
-					<a href="<?php echo esc_url( alsalam_home_url( $code ) ); ?>"
-						hreflang="<?php echo esc_attr( $code ); ?>"
-						lang="<?php echo esc_attr( $code ); ?>"
-						title="<?php echo esc_attr( $l['label'] ); ?>"
-						<?php echo ( $code === $cur ) ? 'aria-current="true" class="is-active"' : ''; ?>>
-						<?php echo esc_html( $l['short'] ); ?>
-					</a>
-				</li>
-			<?php endforeach; ?>
-		</ul>
+		<div class="lang-dropdown" id="langDropdown">
+			<button type="button" class="lang-dropdown__btn" id="langToggle"
+				aria-haspopup="listbox" aria-expanded="false"
+				aria-controls="langMenu"
+				aria-label="<?php echo esc_attr( alsalam_t( 'lang_aria' ) ); ?>">
+				<span class="lang-dropdown__flag" aria-hidden="true"><?php echo esc_html( $cur_l['flag'] ); ?></span>
+				<span class="lang-dropdown__label"><?php echo esc_html( $cur_l['label'] ); ?></span>
+				<span class="lang-dropdown__chevron" aria-hidden="true"></span>
+			</button>
+			<ul class="lang-dropdown__menu" id="langMenu" role="listbox" hidden>
+				<?php foreach ( $langs as $code => $l ) : ?>
+					<li role="option" <?php echo ( $code === $cur ) ? 'aria-selected="true"' : 'aria-selected="false"'; ?>>
+						<a href="<?php echo esc_url( alsalam_home_url( $code ) ); ?>"
+							hreflang="<?php echo esc_attr( $code ); ?>"
+							lang="<?php echo esc_attr( $code ); ?>"
+							<?php echo ( $code === $cur ) ? 'aria-current="true" class="is-active"' : ''; ?>>
+							<span class="lang-dropdown__flag" aria-hidden="true"><?php echo esc_html( $l['flag'] ); ?></span>
+							<span><?php echo esc_html( $l['label'] ); ?></span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
 
 		<button type="button" class="theme-toggle-btn" id="themeToggle"
 			aria-label="<?php echo esc_attr( alsalam_t( 'theme_aria' ) ); ?>"

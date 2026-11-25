@@ -30,6 +30,95 @@
 		});
 	}
 
+	/* ---------- Burger menu ---------- */
+	var navToggle = document.getElementById('navToggle');
+	var mainNav = document.getElementById('mainNav');
+	var header = document.querySelector('.site-header');
+
+	function closeNav() {
+		if (!navToggle || !mainNav) { return; }
+		navToggle.setAttribute('aria-expanded', 'false');
+		mainNav.classList.remove('is-open');
+		document.body.classList.remove('nav-open');
+	}
+
+	function openNav() {
+		if (!navToggle || !mainNav) { return; }
+		navToggle.setAttribute('aria-expanded', 'true');
+		mainNav.classList.add('is-open');
+		document.body.classList.add('nav-open');
+	}
+
+	function toggleNav() {
+		if (!navToggle) { return; }
+		if (navToggle.getAttribute('aria-expanded') === 'true') {
+			closeNav();
+		} else {
+			openNav();
+		}
+	}
+
+	if (navToggle && mainNav) {
+		navToggle.addEventListener('click', function (e) {
+			e.stopPropagation();
+			toggleNav();
+		});
+
+		Array.prototype.forEach.call(mainNav.querySelectorAll('.nav-links a, .nav-link-btn'), function (el) {
+			el.addEventListener('click', closeNav);
+		});
+	}
+
+	/* ---------- Language dropdown ---------- */
+	var langDropdown = document.getElementById('langDropdown');
+	var langToggle = document.getElementById('langToggle');
+	var langMenu = document.getElementById('langMenu');
+
+	function closeLang() {
+		if (!langToggle || !langMenu) { return; }
+		langToggle.setAttribute('aria-expanded', 'false');
+		langMenu.hidden = true;
+		if (langDropdown) { langDropdown.classList.remove('is-open'); }
+	}
+
+	function openLang() {
+		if (!langToggle || !langMenu) { return; }
+		langToggle.setAttribute('aria-expanded', 'true');
+		langMenu.hidden = false;
+		if (langDropdown) { langDropdown.classList.add('is-open'); }
+	}
+
+	function toggleLang() {
+		if (!langToggle) { return; }
+		if (langToggle.getAttribute('aria-expanded') === 'true') {
+			closeLang();
+		} else {
+			openLang();
+		}
+	}
+
+	if (langToggle && langMenu) {
+		langToggle.addEventListener('click', function (e) {
+			e.stopPropagation();
+			toggleLang();
+		});
+	}
+
+	document.addEventListener('click', function (e) {
+		if (langDropdown && !langDropdown.contains(e.target)) {
+			closeLang();
+		}
+		if (header && navToggle && !header.contains(e.target) && navToggle.getAttribute('aria-expanded') === 'true') {
+			closeNav();
+		}
+	});
+
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape') { return; }
+		closeLang();
+		closeNav();
+	});
+
 	/* ---------- Prayer-times modal ---------- */
 	var modal = document.getElementById('prayerModal');
 	if (!modal) { return; }
@@ -40,6 +129,7 @@
 
 	function openModal(e) {
 		if (e) { e.preventDefault(); }
+		closeNav();
 		lastFocus = document.activeElement;
 		if (iframe && !iframe.getAttribute('src')) {
 			iframe.setAttribute('src', iframe.getAttribute('data-src')); // load lazily, only on first open

@@ -49,10 +49,11 @@ get_header();
 	<div class="donation-box">
 		<p><?php echo esc_html( alsalam_t( 'donate_text' ) ); ?></p>
 		<div class="donation-details">
-			<strong><?php echo esc_html( $c['org_name'] ); ?></strong><br>
-			<strong>IBAN:</strong> <span dir="ltr"><?php echo esc_html( $c['iban'] ); ?></span><br>
-			<strong>BIC:</strong> <span dir="ltr"><?php echo esc_html( $c['bic'] ); ?></span>
+			<strong><?php echo esc_html( $c['org_name'] ); ?></strong>
 		</div>
+		<a class="btn-paypal" href="<?php echo esc_url( $c['paypal_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+			<?php echo esc_html( alsalam_t( 'donate_paypal' ) ); ?>
+		</a>
 	</div>
 </section>
 

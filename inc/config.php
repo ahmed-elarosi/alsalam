@@ -16,8 +16,10 @@ function alsalam_config() {
 		'email'        => 'info@al-salam-vs.de',
 		'tax_no'       => '000000 / 000000',
 		'register_no'  => '000000',
+		// Bank details kept for reference; site UI uses PayPal.
 		'iban'         => 'DE00 0000 0000 0000 0000 00',
 		'bic'          => 'xxxxxxxxx',
+		'paypal_url'   => 'https://paypal.me/YourOrg',
 		'mawaqit_url'  => 'https://mawaqit.net/de/w/assalam-schwenningen?showNotification=0&showSearchButton=0&showFooter=0&showFlashMessage=1',
 		'mawaqit_page' => 'https://mawaqit.net/de/w/assalam-schwenningen',
 		// Replace with an image from your media library (best: upload, then paste its URL here).
