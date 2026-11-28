@@ -1,8 +1,4 @@
 <?php
-/**
- * Basic on-page SEO: title, description, canonical, hreflang, Open Graph, JSON-LD.
- * Skipped automatically if Yoast SEO / Rank Math / AIOSEO is active (they handle it).
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -39,7 +35,6 @@ add_action(
 		$desc  = alsalam_t( 'meta_desc' );
 		$img   = $cfg['hero_image'];
 
-		echo "\n<!-- Al Salam SEO -->\n";
 		echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 		echo '<meta name="robots" content="index,follow,max-image-preview:large">' . "\n";
 		echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
@@ -86,12 +81,10 @@ add_action(
 			'inLanguage'  => array_keys( $langs ),
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
-		echo "<!-- /Al Salam SEO -->\n";
 	},
 	1
 );
 
-/* Core's wp_robots / canonical would duplicate ours on the one-pager */
 add_action(
 	'wp',
 	function () {

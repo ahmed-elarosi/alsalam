@@ -7,7 +7,6 @@ $home = alsalam_home_url();
 ?>
 </main>
 
-<!-- Prayer times popup (Mawaqit) – iframe is only loaded when opened -->
 <div class="al-modal" id="prayerModal" role="dialog" aria-modal="true" aria-labelledby="prayerModalTitle" hidden>
 	<div class="al-modal__backdrop" data-close-prayer></div>
 	<div class="al-modal__panel">
@@ -29,7 +28,7 @@ $home = alsalam_home_url();
 <footer class="site-footer">
 	<div class="footer-grid">
 		<div class="footer-col">
-			<span class="logo-circle" aria-hidden="true">LOGO</span>
+			<img class="site-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/logo.png' ); ?>" width="60" height="60" alt="Al-Salam Verein e.V. VS-Schwenningen">
 			<p><?php echo esc_html( alsalam_t( 'footer_tagline' ) ); ?></p>
 			<div class="social-icons">
 				<?php foreach ( alsalam_social_links() as $s ) : ?>

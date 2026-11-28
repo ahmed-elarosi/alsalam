@@ -1,7 +1,4 @@
 <?php
-/**
- * Al Salam Verein theme bootstrap.
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -22,7 +19,6 @@ add_action(
 	}
 );
 
-/* Assets */
 add_action(
 	'wp_enqueue_scripts',
 	function () {
@@ -30,7 +26,6 @@ add_action(
 		if ( 'ar' === alsalam_lang() ) {
 			$fonts = 'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Merriweather:wght@400;700&display=swap';
 		}
-		// NOTE: for GDPR, consider self-hosting these fonts (see README).
 		wp_enqueue_style( 'alsalam-fonts', $fonts, array(), null );
 		wp_enqueue_style( 'alsalam-main', get_template_directory_uri() . '/assets/css/main.css', array(), ALSALAM_VERSION );
 		wp_enqueue_style( 'alsalam-style', get_stylesheet_uri(), array( 'alsalam-main' ), ALSALAM_VERSION );
@@ -38,7 +33,6 @@ add_action(
 	}
 );
 
-/* Preconnect for Google Fonts */
 add_filter(
 	'wp_resource_hints',
 	function ( $urls, $relation ) {
@@ -52,7 +46,6 @@ add_filter(
 	2
 );
 
-/* Apply saved theme before first paint (avoids dark/light flash) */
 add_action(
 	'wp_head',
 	function () {
@@ -61,7 +54,6 @@ add_action(
 	0
 );
 
-/* Helper: social icon links */
 function alsalam_social_links() {
 	$c = alsalam_config();
 	return array(

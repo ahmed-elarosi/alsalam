@@ -1,7 +1,4 @@
 <?php
-/**
- * One-page home – used for / (German) and /en/ /ar/ /tr/
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

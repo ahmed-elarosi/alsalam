@@ -1,8 +1,4 @@
 <?php
-/**
- * Languages, URL handling and translation strings (DE / EN / AR / TR).
- * German = root URL (/), others = /en/, /ar/, /tr/
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -16,7 +12,6 @@ function alsalam_languages() {
 	);
 }
 
-/* ---- Rewrite rules: /en/ /ar/ /tr/ ---- */
 function alsalam_register_rewrites() {
 	add_rewrite_tag( '%al_lang%', '(en|ar|tr)' );
 	add_rewrite_rule( '^(en|ar|tr)/?$', 'index.php?al_lang=$matches[1]', 'top' );
@@ -29,7 +24,6 @@ function alsalam_flush_rewrites() {
 }
 add_action( 'after_switch_theme', 'alsalam_flush_rewrites' );
 
-/* ---- Current language ---- */
 function alsalam_lang() {
 	static $lang = null;
 	if ( null !== $lang ) {
@@ -49,7 +43,6 @@ function alsalam_home_url( $lang = null ) {
 	return ( 'de' === $lang ) ? home_url( '/' ) : home_url( '/' . $lang . '/' );
 }
 
-/* Show the one-page layout on the front page and on /en/ /ar/ /tr/ */
 add_filter(
 	'template_include',
 	function ( $template ) {
@@ -64,7 +57,6 @@ add_filter(
 	}
 );
 
-/* <html lang dir> */
 add_filter(
 	'language_attributes',
 	function () {
@@ -74,7 +66,6 @@ add_filter(
 	}
 );
 
-/* Make WordPress' own locale follow the page language (affects wp_head output, screen reader texts etc.) */
 add_filter(
 	'locale',
 	function ( $locale ) {
@@ -89,11 +80,9 @@ add_filter(
 	}
 );
 
-/* ---- Strings ---- */
 function alsalam_strings() {
 	return array(
 
-		/* ---------- GERMAN ---------- */
 		'de' => array(
 			'meta_title'    => 'Al Salam Verein e.V. – Islamisches Zentrum, Gebetszeiten & Bildung in VS-Schwenningen',
 			'meta_desc'     => 'Al Salam Verein in VS-Schwenningen: Gebetszeiten, Bildungsangebote, soziales Engagement und Spenden für ein islamisches Zentrum – offen für alle.',
@@ -140,7 +129,6 @@ function alsalam_strings() {
 			'modal_fallback'=> 'Gebetszeiten auf Mawaqit öffnen',
 		),
 
-		/* ---------- ENGLISH ---------- */
 		'en' => array(
 			'meta_title'    => 'Al Salam Verein e.V. – Islamic Centre, Prayer Times & Education in VS-Schwenningen',
 			'meta_desc'     => 'Al Salam Verein in VS-Schwenningen, Germany: prayer times, educational programmes, community support and donations for an interest-free Islamic centre – open to everyone.',
@@ -187,7 +175,6 @@ function alsalam_strings() {
 			'modal_fallback'=> 'Open prayer times on Mawaqit',
 		),
 
-		/* ---------- ARABIC ---------- */
 		'ar' => array(
 			'meta_title'    => 'جمعية السلام – مركز إسلامي وأوقات الصلاة والتعليم في فيلنغن-شفيننغن',
 			'meta_desc'     => 'جمعية السلام في فيلنغن-شفيننغن بألمانيا: أوقات الصلاة، البرامج التعليمية، العمل الاجتماعي والتبرعات لتأسيس مركز إسلامي بدون فوائد – الجميع مرحّب به.',
@@ -234,7 +221,6 @@ function alsalam_strings() {
 			'modal_fallback'=> 'فتح أوقات الصلاة على Mawaqit',
 		),
 
-		/* ---------- TURKISH ---------- */
 		'tr' => array(
 			'meta_title'    => 'Al Salam Verein e.V. – VS-Schwenningen’de İslam Merkezi, Namaz Vakitleri ve Eğitim',
 			'meta_desc'     => 'VS-Schwenningen’deki Al Salam Derneği: namaz vakitleri, eğitim programları, toplumsal destek ve faizsiz bir İslam merkezi için bağışlar – herkese açık.',
@@ -283,7 +269,6 @@ function alsalam_strings() {
 	);
 }
 
-/** Translate a key for the current language (falls back to German). */
 function alsalam_t( $key ) {
 	static $all = null;
 	if ( null === $all ) {

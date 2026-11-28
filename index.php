@@ -1,7 +1,4 @@
 <?php
-/**
- * Fallback template for posts / pages (Impressum, Datenschutz, etc.)
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

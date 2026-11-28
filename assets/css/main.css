@@ -16,7 +16,7 @@
 	--bg-main: #f4f6f4;
 	--bg-secondary: #ffffff;
 	--bg-footer: #e2e8e4;
-	--accent-gold: #8a6508; /* darker gold = better contrast on light (WCAG AA) */
+	--accent-gold: #8a6508;
 	--text-light: #2c3e50;
 	--text-white: #111111;
 	--header-bg: rgba(244, 246, 244, 0.95);
@@ -58,7 +58,6 @@ a:hover { color: var(--accent-gold); }
 }
 .skip-link:focus { inset-inline-start: 0; }
 
-/* ---------- Header ---------- */
 .site-header {
 	display: flex; justify-content: space-between; align-items: center;
 	padding: 1.25em 5%;
@@ -71,7 +70,10 @@ a:hover { color: var(--accent-gold); }
 .admin-bar .site-header { top: 32px; }
 
 .logo-area { display: flex; align-items: center; gap: .9375em; }
-.logo-area .custom-logo { width: auto; height: 3.5em; }
+.logo-area .site-logo {
+	display: block; width: 3.75em; height: 3.75em; max-width: 3.75em; max-height: 3.75em; flex-shrink: 0;
+	object-fit: contain;
+}
 .site-title { font-family: var(--font-head); font-size: 1.2rem; color: var(--text-white); }
 
 .logo-circle {
@@ -148,15 +150,13 @@ html[dir="rtl"] .main-nav .nav-links a, html[dir="rtl"] .nav-link-btn { letter-s
 }
 .theme-toggle-btn:hover { background-color: var(--accent-gold); color: var(--bg-main); }
 
-/* ---------- Hero ---------- */
 .hero {
 	text-align: center; padding: 6.25em 1.25em;
-	background: linear-gradient(rgba(13,43,31,.7), rgba(13,43,31,.8)), var(--hero-image) center/cover;
+	background: linear-gradient(rgba(13,43,31,.7), rgba(13,43,31,.8)), var(--hero-image) center 45%/cover;
 }
 .hero h1 { font-size: 3rem; margin-bottom: 1.25em; color: #fff; line-height: 1.25; }
 .hero p { font-size: 1.2rem; max-width: 43.75em; margin: 0 auto; color: #e0e0e0; }
 
-/* ---------- Sections ---------- */
 .section-container { padding: 5em 10%; }
 .alt-bg { background-color: var(--bg-secondary); }
 .section-title { text-align: center; margin-bottom: 3.125em; font-size: 2rem; }
@@ -193,7 +193,7 @@ html[dir="rtl"] .main-nav .nav-links a, html[dir="rtl"] .nav-link-btn { letter-s
 .content-page .entry-content > * + * { margin-top: 1em; }
 .content-page .entry-content a { color: var(--accent-gold); text-decoration: underline; }
 
-/* ---------- Prayer-times modal ---------- */
+
 .al-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 1rem; }
 .al-modal[hidden] { display: none; }
 .al-modal__backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.65); }
@@ -218,7 +218,6 @@ html[dir="rtl"] .main-nav .nav-links a, html[dir="rtl"] .nav-link-btn { letter-s
 }
 .mawaqit-container iframe { width: 100%; height: 540px; border: 0; display: block; }
 
-/* ---------- Footer ---------- */
 .site-footer {
 	background-color: var(--bg-footer); padding: 3.75em 10% 1.25em;
 	border-top: .0625em solid var(--card-border); font-size: .9rem; transition: background-color .3s ease;
@@ -231,7 +230,10 @@ html[dir="rtl"] .main-nav .nav-links a, html[dir="rtl"] .nav-link-btn { letter-s
 html[dir="rtl"] .footer-heading { letter-spacing: 0; text-transform: none; }
 .footer-col p, .footer-col a { margin-bottom: .625em; display: block; color: var(--text-light); }
 .footer-col address { font-style: normal; }
-.footer-col .logo-circle { margin-bottom: .9375em; }
+.footer-col .site-logo {
+	display: block; width: 3.75em; height: 3.75em; max-width: 3.75em; max-height: 3.75em; object-fit: contain;
+	margin-bottom: .9375em;
+}
 .footer-col a:hover { color: var(--accent-gold); }
 
 .social-icons { display: flex; gap: .9375em; margin-top: 1.25em; }
@@ -247,7 +249,6 @@ html[dir="rtl"] .footer-heading { letter-spacing: 0; text-transform: none; }
 }
 .footer-bottom a { display: inline; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 64em) {
 	.site-header {
 		flex-wrap: wrap; gap: .75em;

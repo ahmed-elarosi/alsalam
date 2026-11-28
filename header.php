@@ -12,6 +12,9 @@ $cur_l = $langs[ $cur ];
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" href="<?php echo esc_url( get_template_directory_uri() . '/assets/favicon_io/favicon.ico' ); ?>" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="<?php echo esc_url( get_template_directory_uri() . '/assets/favicon_io/favicon-32x32.png' ); ?>">
+	<link rel="icon" type="image/png" sizes="16x16" href="<?php echo esc_url( get_template_directory_uri() . '/assets/favicon_io/favicon-16x16.png' ); ?>">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -20,11 +23,7 @@ $cur_l = $langs[ $cur ];
 
 <header class="site-header">
 	<a class="logo-area" href="<?php echo esc_url( $home ); ?>">
-		<?php if ( has_custom_logo() ) : ?>
-			<?php echo wp_kses_post( get_custom_logo() ); ?>
-		<?php else : ?>
-			<span class="logo-circle" aria-hidden="true">LOGO</span>
-		<?php endif; ?>
+		<img class="site-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/logo.png' ); ?>" width="60" height="60" alt="">
 		<span class="site-title"><?php echo esc_html( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Al Salam Verein' ); ?></span>
 	</a>
 

@@ -3,14 +3,12 @@
 
 	var root = document.documentElement;
 
-	/* ---------- Theme toggle ---------- */
 	var btn = document.getElementById('themeToggle');
 	if (btn) {
 		var icon = document.getElementById('themeIcon');
 		var text = document.getElementById('themeText');
 
 		var ui = function (theme) {
-			// Button shows the theme you will switch TO
 			if (theme === 'light') {
 				icon.textContent = '🌙';
 				text.textContent = btn.getAttribute('data-label-dark');
@@ -30,7 +28,6 @@
 		});
 	}
 
-	/* ---------- Burger menu ---------- */
 	var navToggle = document.getElementById('navToggle');
 	var mainNav = document.getElementById('mainNav');
 	var header = document.querySelector('.site-header');
@@ -69,7 +66,6 @@
 		});
 	}
 
-	/* ---------- Language dropdown ---------- */
 	var langDropdown = document.getElementById('langDropdown');
 	var langToggle = document.getElementById('langToggle');
 	var langMenu = document.getElementById('langMenu');
@@ -119,7 +115,6 @@
 		closeNav();
 	});
 
-	/* ---------- Prayer-times modal ---------- */
 	var modal = document.getElementById('prayerModal');
 	if (!modal) { return; }
 
@@ -132,7 +127,7 @@
 		closeNav();
 		lastFocus = document.activeElement;
 		if (iframe && !iframe.getAttribute('src')) {
-			iframe.setAttribute('src', iframe.getAttribute('data-src')); // load lazily, only on first open
+			iframe.setAttribute('src', iframe.getAttribute('data-src'));
 		}
 		modal.hidden = false;
 		document.body.classList.add('al-modal-open');
@@ -155,7 +150,7 @@
 	document.addEventListener('keydown', function (e) {
 		if (modal.hidden) { return; }
 		if (e.key === 'Escape') { closeModal(); return; }
-		if (e.key === 'Tab') { // simple focus trap
+		if (e.key === 'Tab') {
 			var f = modal.querySelectorAll('a[href], button:not([disabled]), iframe');
 			if (!f.length) { return; }
 			var first = f[0], last = f[f.length - 1];
@@ -164,7 +159,6 @@
 		}
 	});
 
-	// Deep link: yoursite.de/#gebetszeiten opens the popup
 	if (window.location.hash === '#gebetszeiten' || window.location.hash === '#prayer-times') {
 		openModal();
 	}
