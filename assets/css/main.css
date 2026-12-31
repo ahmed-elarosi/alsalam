@@ -152,7 +152,7 @@ html[dir="rtl"] .main-nav .nav-links a, html[dir="rtl"] .nav-link-btn { letter-s
 
 .hero {
 	text-align: center; padding: 6.25em 1.25em;
-	background: linear-gradient(rgba(13,43,31,.7), rgba(13,43,31,.8)), var(--hero-image) center 45%/cover;
+	background: linear-gradient(rgba(13,43,31,.7), rgba(13,43,31,.8)), var(--hero-image) center 30%/cover;
 }
 .hero h1 { font-size: 3rem; margin-bottom: 1.25em; color: #fff; line-height: 1.25; }
 .hero p { font-size: 1.2rem; max-width: 43.75em; margin: 0 auto; color: #e0e0e0; }
